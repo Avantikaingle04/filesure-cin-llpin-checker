@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CIN & LLPIN Checker</title>
+<meta name="description" content="Paste Indian company CINs and LLPINs and instantly see what each one means: validity, state, year, company type and listing status.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a8a'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l5 5 9-11"/></svg>
+    </div>
+    <div class="brand">CIN &amp; LLPIN Checker <span>for Indian companies</span></div>
+  </header>
+
+  <main>
+    <h1>Read any CIN or LLPIN in a second</h1>
+    <p class="lede">Paste company or LLP identification numbers, one per line. You get validity, state, year of incorporation, company type and listing status for each, with the exact reason when something is wrong.</p>
+
+    <section class="card input-card" aria-label="Input">
+      <div class="field-head">
+        <label for="in">CINs and LLPINs</label>
+        <span class="count" id="count" aria-live="polite">0 entries</span>
+      </div>
+      <textarea id="in" spellcheck="false" autocapitalize="characters" autocomplete="off" autocorrect="off"
+        placeholder="L17110MH1973PLC019786&#10;U72900KA2012PTC065432&#10;AAA-1234"></textarea>
+      <div class="actions">
+        <button class="primary" id="sample" type="button">Load sample data</button>
+        <button class="ghost" id="clear" type="button" disabled>Clear</button>
+        <span class="hint">Results update as you type or paste. Up to 5,000 lines.</span>
+      </div>
+    </section>
+
+    <section id="results" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    This tool checks that an identifier is well-formed and decodes what it says. It does not confirm the entity exists on the MCA register, and a CIN does not show whether a company is currently active.
+  </footer>
+</div>
+
+<!-- Order matters: each file uses globals from the ones above it -->
+<script src="data.js"></script>
+<script src="validator.js"></script>
+<script src="render.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
